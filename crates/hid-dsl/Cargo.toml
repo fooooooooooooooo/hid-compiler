@@ -1,0 +1,13 @@
+[package]
+name = "hid-dsl"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+hid.workspace = true
+syn = { version = "3", default-features = false, features = ["parsing"] }
+tree-sitter.workspace = true
+tree-sitter-language = "0.1"
+
+[build-dependencies]
+cc = "1"

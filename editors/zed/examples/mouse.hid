@@ -1,0 +1,18 @@
+// signed relative axes and explicit button padding
+#[id(0xFF00)]
+usage_page r#"Example Vendor"# {
+  #[id(1), kinds(DV)]
+  usage Dial;
+}
+
+application "Generic Desktop": Mouse {
+  #[id(1), no_padding]
+  input {
+    physical 0x01: Pointer {
+      #[bits(8), logical(-128..=127), relative]
+      variable "Generic Desktop": [X, Y];
+      #[bits(1), logical(0..=1), pad_to(8)]
+      variable Button: 1..=3;
+    }
+  }
+}

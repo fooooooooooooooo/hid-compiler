@@ -1,0 +1,20 @@
+id = "hid"
+name = "HID"
+description = "editor support for HID descriptor language"
+version = "0.1.0"
+schema_version = 1
+snippets = "snippets/hid.json"
+
+[language_servers.hid-lsp]
+name = "HID Language Server"
+languages = ["HID", "Rust"]
+
+[language_servers.hid-lsp.language_ids]
+"HID" = "hid"
+Rust = "rust"
+
+[grammars.hid]
+# replace the placeholder URL and pin a commit once the grammar is published
+repository = "https://github.com/OWNER/REPOSITORY"
+rev = "master"
+path = "crates/hid-dsl/grammar"

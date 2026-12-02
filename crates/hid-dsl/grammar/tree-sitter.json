@@ -1,0 +1,24 @@
+{
+  "grammars": [
+    {
+      "name": "hid",
+      "camelcase": "Hid",
+      "scope": "source.hid",
+      "path": ".",
+      "file-types": ["hid"]
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "description": "HID descriptor language"
+  },
+  "bindings": {
+    "c": false,
+    "go": false,
+    "node": false,
+    "python": false,
+    "rust": false,
+    "swift": false,
+    "zig": false
+  }
+}

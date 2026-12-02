@@ -1,0 +1,4 @@
+[package]
+name = "hid"
+version.workspace = true
+edition.workspace = true

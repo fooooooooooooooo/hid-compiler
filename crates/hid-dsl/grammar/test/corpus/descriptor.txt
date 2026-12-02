@@ -1,0 +1,48 @@
+==================
+Root and nested padding metadata
+==================
+
+#![no_padding]
+application Consumer: "Consumer Control" {
+  #[no_padding]
+  logical {
+    input {
+      #[bits(1), logical(0..=1), pad_to(8)]
+      variable Consumer: Mute;
+    }
+  }
+}
+
+---
+
+(source_file
+  (structured_descriptor
+    (root_attributes (no_padding))
+    (application
+      (usage_reference (identifier) (string_literal))
+      (layout_block
+        (layout_collection
+          (block_attributes (no_padding))
+          (layout_block
+            (report
+              (field_block
+                (report_field
+                  (field_attributes
+                    (size_property (integer_literal))
+                    (range_property (signed_range (integer_literal) (integer_literal)))
+                    (size_property (integer_literal)))
+                  (usage_selector (identifier) (identifier)))))))))))
+
+==================
+Missing field semicolon
+:error
+==================
+
+application Button: 1 {
+  input {
+    #[bits(1), logical(0..=1)]
+    variable Button: 1
+  }
+}
+
+---

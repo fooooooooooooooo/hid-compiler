@@ -1,0 +1,54 @@
+{
+  "name": "hid",
+  "displayName": "HID",
+  "description": "diagnostics and completion for HID descriptors",
+  "version": "0.0.1",
+  "publisher": "hid",
+  "private": true,
+  "engines": {
+    "vscode": "^1.82.0"
+  },
+  "categories": ["Programming Languages"],
+  "extensionKind": ["workspace"],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": false
+  },
+  "main": "./out/extension.js",
+  "activationEvents": ["onLanguage:hid", "onLanguage:rust"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "hid",
+        "aliases": ["HID"],
+        "extensions": [".hid"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "configuration": {
+      "title": "HID",
+      "properties": {
+        "hid.server.path": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "absolute path to `hid-lsp` on extension host or empty to use host `PATH` (reload window after changes)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "typecheck": "tsc -p . --noEmit"
+  },
+  "dependencies": {
+    "vscode-languageclient": "9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "18.19.130",
+    "@types/vscode": "1.82.0",
+    "typescript": "5.9.3"
+  }
+}

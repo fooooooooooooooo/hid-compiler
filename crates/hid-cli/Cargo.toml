@@ -1,0 +1,16 @@
+[package]
+name = "hid-cli"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "hid_compiler"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+clap.workspace = true
+hid.workspace = true
+hid-dsl.workspace = true
+hid-waratah.workspace = true
+tempfile = "3"

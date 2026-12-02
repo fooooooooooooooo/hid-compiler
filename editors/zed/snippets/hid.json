@@ -1,0 +1,17 @@
+{
+  "Application collection": {
+    "prefix": "application",
+    "body": ["application ${1:\"Generic Desktop\"}: ${2:Gamepad} {", "  $0", "}"],
+    "description": "application collection"
+  },
+  "Input report": {
+    "prefix": "input",
+    "body": ["#[id(${1:1})]", "input {", "  $0", "}"],
+    "description": "numbered input report"
+  },
+  "Variable field": {
+    "prefix": "variable",
+    "body": ["#[bits(${1:1}), logical(${2:0..=1})]", "variable ${3:Button}: ${4:1};$0"],
+    "description": "variable field"
+  }
+}

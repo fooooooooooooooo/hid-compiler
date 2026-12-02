@@ -3,6 +3,11 @@ name = "hid-hut-gen"
 version = "0.1.0"
 edition = "2024"
 publish = false
+autobins = false
+
+[[example]]
+name = "hid-hut-gen"
+path = "src/main.rs"
 
 [dependencies]
 anyhow = "1"

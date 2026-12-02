@@ -3,7 +3,7 @@
 ## CLI Usage
 
 ```sh
-hid_compiler INPUT [-o FILE (- for stdout)]
+hidc INPUT [-o FILE (- for stdout)]
 ```
 
 ## Language

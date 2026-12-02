@@ -5,6 +5,10 @@ use std::path::{Path, PathBuf};
 use anyhow::{Context, Result, bail, ensure};
 use clap::Parser;
 
+use crate::output::OutputMode;
+
+mod output;
+
 #[derive(Parser)]
 #[command(name = env!("CARGO_BIN_NAME"), about = "compile HID descriptors", version)]
 struct Cli {
@@ -17,10 +21,12 @@ struct Cli {
     help = "write to `FILE` instead of `INPUT.bin`; use `-` for stdout"
   )]
   output: Option<PathBuf>,
+  #[arg(long, value_enum, default_value_t = OutputMode::Binary, help = "output format")]
+  mode: OutputMode,
 }
 
 fn main() -> Result<()> {
-  let Cli { input, output } = Cli::parse();
+  let Cli { input, output, mode } = Cli::parse();
 
   const MAX_BYTES: u64 = 4 * 1024 * 1024;
 
@@ -57,7 +63,9 @@ fn main() -> Result<()> {
   let output = output.unwrap_or_else(|| input.with_extension("bin"));
 
   if output.as_os_str() == "-" {
-    io::stdout().lock().write_all(descriptor.as_bytes())?;
+    let mut stdout = io::stdout().lock();
+    mode.write_to(&mut stdout, descriptor.as_bytes())?;
+    stdout.flush()?;
   } else {
     ensure!(
       output != input && output.canonicalize().ok().zip(input.canonicalize().ok()).is_none_or(|(out, src)| out != src),
@@ -65,11 +73,16 @@ fn main() -> Result<()> {
     );
     let dir = output.parent().filter(|path| !path.as_os_str().is_empty()).unwrap_or(Path::new("."));
 
-    let mut pending = tempfile::NamedTempFile::new_in(dir)
+    let pending = tempfile::NamedTempFile::new_in(dir)
       .with_context(|| format!("cannot open temporary output in `{}`", dir.display()))?;
+    let mut writer = io::BufWriter::new(pending);
 
-    pending.write_all(descriptor.as_bytes())?;
-    pending.persist(&output).with_context(|| format!("cannot write `{}`", output.display()))?;
+    mode.write_to(&mut writer, descriptor.as_bytes())?;
+
+    writer
+      .into_inner()?
+      .persist(&output)
+      .with_context(|| format!("cannot write `{}`", output.display()))?;
   }
 
   Ok(())
